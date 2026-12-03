@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" width="600" height="160" role="img" aria-label="OO생명 다이렉트">
+  <!-- 포트폴리오용 예시 로고 (실제 브랜드 아님) -->
+  <circle cx="70" cy="80" r="46" fill="none" stroke="#FA6600" stroke-width="12"/>
+  <circle cx="100" cy="92" r="30" fill="none" stroke="#F8A15B" stroke-width="10"/>
+  <text x="160" y="100" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="58" font-weight="800" fill="#222">OO생명</text>
+  <text x="402" y="100" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="30" font-weight="700" fill="#444">다이렉트</text>
+</svg>
