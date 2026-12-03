@@ -1,6 +1,0 @@
-storage/
-public/uploads/*
-!public/uploads/.gitkeep
-.omc/
-.DS_Store
-export/
