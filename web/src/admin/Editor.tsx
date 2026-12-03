@@ -6,6 +6,7 @@ import type { AdCopy, Card, Faq, Product, Review, Variant } from '../data/types'
 import { autofill, AUTOFILL_LABEL, type AutofillKey } from '../lib/autofill'
 import { adMatch, BASE, buildPage, pageChecks, pageMeta, publicPath, publishIssues, REVIEW_NOTE_DEFAULT, SEO_DESC_RANGE, SEO_TITLE_RANGE, siteOrigin } from '../lib/core'
 import { PageHead } from './AdminLayout'
+import { usePreviewLink, type NowState } from './previewLink'
 import { ChecksPanel, Field, Icon, Pill, Repeater, SharedChip, Toggle, useToast, type RpField } from './ui'
 
 const SLUG = /^[A-Za-z0-9_-]{1,40}$/
@@ -53,6 +54,7 @@ function EditorForm({ v0, p0 }: { v0: Variant; p0: Product }) {
   const [slugLocked, setSlugLocked] = useState(true)
   const [auto, setAuto] = useState<{ keys: AutofillKey[]; msg: string }>({ keys: [], msg: '' })
   const [frame, setFrame] = useState<390 | 1280>(390)
+  const link = usePreviewLink()
 
   const sv = <K extends keyof Variant>(k: K) => (x: Variant[K]) => { setV((o) => ({ ...o, [k]: x })); setDirty(true) }
   const sp = <K extends keyof Product>(k: K) => (x: Product[K]) => { setP((o) => ({ ...o, [k]: x })); setDirty(true) }
@@ -181,7 +183,7 @@ function EditorForm({ v0, p0 }: { v0: Variant; p0: Product }) {
           <a href="#sec-schema" onClick={(e) => { e.preventDefault(); jump('sec-schema') }}><i>9</i><span>AI 검색용 정보<small>화면 밖</small></span></a>
         </nav>
 
-        <form onSubmit={(e) => { e.preventDefault(); save() }} noValidate>
+        <form ref={link.formRef} onSubmit={(e) => { e.preventDefault(); save() }} noValidate>
           {/* 1 기본 정보 */}
           <section className="card" id="sec-basic">
             <div className="card-head"><div><h2><span className="card-num">1</span>기본 정보</h2><p>광고 주소와 관리용 이름을 정해요. 화면에는 보이지 않는 값이에요.</p></div></div>
@@ -393,7 +395,7 @@ function EditorForm({ v0, p0 }: { v0: Variant; p0: Product }) {
         </form>
 
         <aside className="side-panel" aria-label="미리보기와 점검">
-          <LivePreview id={v.id} frame={frame} setFrame={setFrame}>
+          <LivePreview id={v.id} frame={frame} setFrame={(f) => { setFrame(f); link.refit() }} frameRef={link.frameRef} now={link.now}>
             <details className="lp-check"><summary><ChecksPanel checks={checks} compact /><span className="lp-more">자세히</span></summary>
               <div className="lp-check-body"><ChecksPanel checks={checks} onJump={jump} /><p className="muted">입력 중인 내용 기준으로 점검해요.</p></div></details>
           </LivePreview>
@@ -403,7 +405,7 @@ function EditorForm({ v0, p0 }: { v0: Variant; p0: Product }) {
   )
 }
 
-function LivePreview({ id, frame, setFrame, children }: { id: number; frame: 390 | 1280; setFrame: (f: 390 | 1280) => void; children: React.ReactNode }) {
+function LivePreview({ id, frame, setFrame, frameRef, now, children }: { id: number; frame: 390 | 1280; setFrame: (f: 390 | 1280) => void; frameRef: React.RefObject<HTMLIFrameElement | null>; now: NowState; children: React.ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(1)
   useEffect(() => {
@@ -416,10 +418,11 @@ function LivePreview({ id, frame, setFrame, children }: { id: number; frame: 390
       <div className="lp-bar"><b>미리보기</b><span className="lp-seg" role="group" aria-label="화면 크기">
         <button type="button" aria-pressed={frame === 390} onClick={() => setFrame(390)}>모바일</button>
         <button type="button" aria-pressed={frame === 1280} onClick={() => setFrame(1280)}>PC</button></span></div>
+      <div className={'lp-now' + (now.mode === 'on' ? ' is-on' : now.mode === 'hidden' ? ' is-hidden-area' : '')} aria-live="polite"><span className="lp-dot" /><span>{now.text}</span></div>
       <div className="lp-frame" ref={box}>
-        <iframe src={`${BASE}preview/${id}`} title="페이지 미리보기 (입력 내용이 바로 반영돼요)" style={{ width: frame, height: `${100 / scale}%`, transform: `scale(${scale})` }} />
+        <iframe ref={frameRef} src={`${BASE}preview/${id}`} title="페이지 미리보기 (입력 내용이 바로 반영돼요)" style={{ width: frame, height: `${100 / scale}%`, transform: `scale(${scale})` }} />
       </div>
-      <p className="lp-hint"><Icon name="info" /><span>입력하는 즉시 반영돼요(저장 전). 저장해야 공개 페이지에 적용돼요.</span></p>
+      <p className="lp-hint"><Icon name="info" /><span>입력하는 즉시 반영돼요(저장 전). 미리보기에서 영역을 누르면 그 입력칸으로 이동해요.</span></p>
       {children}
     </div>
   )
