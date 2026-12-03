@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 194" width="300" height="194" role="img" aria-label="예금자보호 안내 마크 자리(예시)">
-  <!-- 포트폴리오용 자리표시 이미지. 실제 서비스에서는 예금보험공사 제공 원본 마크를 써야 해요 -->
-  <rect x="4" y="4" width="292" height="186" rx="10" fill="#fff" stroke="#2D4A9A" stroke-width="6"/>
-  <rect x="4" y="4" width="292" height="40" rx="10" fill="#2D4A9A"/>
-  <text x="150" y="32" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" font-size="20" font-weight="700" fill="#fff">예금자보호 안내</text>
-  <text x="150" y="106" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" font-size="30" font-weight="800" fill="#2D4A9A">마크 자리</text>
-  <text x="150" y="150" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" font-size="16" fill="#555">(예시 이미지)</text>
-</svg>
